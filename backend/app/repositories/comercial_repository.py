@@ -2,11 +2,10 @@ import json
 from typing import Any
 
 from sqlalchemy import text
-from sqlalchemy.orm import Session
 
 
 def registrar_pedido_completo(
-    db: Session,
+    db,
     id_pedido: str | None,
     id_cliente: str,
     id_usuario: int,

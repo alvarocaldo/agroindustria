@@ -1,7 +1,5 @@
-from sqlalchemy import insert
-from sqlalchemy.orm import Session
+from sqlalchemy import text
 
-from app.models.social import EntregaPrograma
 from app.schemas.social import EntregaCreate
 
 
@@ -13,9 +11,23 @@ _MAP_RESPUESTA = {
     "fecha_entrega": "Fecha_Entrega",
 }
 
+_COLUMNAS_INSERT = (
+    "id_programa",
+    "id_beneficiario",
+    "raciones",
+    "fecha_entrega",
+)
 
-def create_entrega(db: Session, entrega_in: EntregaCreate) -> dict:
-    tabla = EntregaPrograma.__table__
+_COLUMNAS_RESPUESTA = (
+    "id_entrega",
+    "id_programa",
+    "id_beneficiario",
+    "raciones",
+    "fecha_entrega",
+)
+
+
+def create_entrega(db, entrega_in: EntregaCreate) -> dict:
     datos = {
         "id_programa": entrega_in.ID_Programa,
         "id_beneficiario": entrega_in.ID_Beneficiario,
@@ -24,13 +36,19 @@ def create_entrega(db: Session, entrega_in: EntregaCreate) -> dict:
     }
 
     id_entrega = entrega_in.ID_Entrega
+    columnas_insert = list(_COLUMNAS_INSERT)
     if id_entrega is not None and str(id_entrega).strip():
         datos["id_entrega"] = str(id_entrega).strip()
+        columnas_insert.append("id_entrega")
 
-    columnas_retorno = [
-        tabla.c[nombre] for nombre in dict.fromkeys([*datos, "id_entrega"])
-    ]
-    sentencia = insert(tabla).values(**datos).returning(*columnas_retorno)
-    fila = db.execute(sentencia).mappings().first()
+    columnas_sql = ", ".join(columnas_insert)
+    marcadores_sql = ", ".join(f":{columna}" for columna in columnas_insert)
+    retorno_sql = ", ".join(_COLUMNAS_RESPUESTA)
+    sentencia = text(
+        f"INSERT INTO entregas_programa ({columnas_sql}) "
+        f"VALUES ({marcadores_sql}) "
+        f"RETURNING {retorno_sql}"
+    )
+    fila = db.execute(sentencia, datos).mappings().first()
     db.commit()
     return {_MAP_RESPUESTA[k]: v for k, v in dict(fila or {}).items() if k in _MAP_RESPUESTA}
