@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "testsprite": {
+        "type": "local",
+        "command": ["npx", "-y", "@testsprite/testsprite-mcp@latest"],
+        "environment": {
+          "API_KEY": "{file:~/.config/opencode/testsprite-api-key}"
+        }
+      }
+    }
+  }
+}
