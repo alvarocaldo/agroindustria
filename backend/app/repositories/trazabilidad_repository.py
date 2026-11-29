@@ -1,8 +1,7 @@
 from sqlalchemy import text
-from sqlalchemy.orm import Session
 
 
-def obtener_trazabilidad_pedido(db: Session, id_pedido: str):
+def obtener_trazabilidad_pedido(db, id_pedido: str):
     query = text(
         "SELECT * FROM obtener_trazabilidad_pedido(:p_id_pedido)"
     )
