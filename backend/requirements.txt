@@ -10,6 +10,8 @@ bcrypt==4.0.1
 PyJWT
 httpx
 python-multipart
+pytest
+pytest-asyncio
 
 
 
