@@ -1,0 +1,926 @@
+[
+  {
+    "id": "TC001",
+    "title": "Iniciar sesión y ver acceso según rol",
+    "description": "Verifies that a valid login starts the session, lands on the home screen, and exposes the protected area filtered by the authenticated role.",
+    "category": "Autenticación JWT y acceso por rol",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the home screen is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the navigation is filtered for the authenticated role"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Cerrar sesión desde el menú",
+    "description": "Verifies that the user can end the active session from the application menu and return to the login screen.",
+    "category": "Autenticación JWT y acceso por rol",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Choose the option to end the session from the application menu"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the login screen is displayed again"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the session is closed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Create a harvest and order through the protected shell",
+    "description": "Verifies that an authenticated user can reach the protected shell and complete both a harvest registration and an order registration from the application navigation.",
+    "category": "Registro de pedidos",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation entry for harvest registration"
+      },
+      {
+        "type": "action",
+        "description": "Register a harvest with valid data"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation entry for order registration"
+      },
+      {
+        "type": "action",
+        "description": "Create an order with valid customer and detail data"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the protected shell remains accessible after both actions"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify both created records are available from the application flow"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Registrar una siembra completa",
+    "description": "Verifies that a user can create a sowing by selecting catalog values, entering the required data, and saving the new record.",
+    "category": "Registro de siembras",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the sowing registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Choose a lot"
+      },
+      {
+        "type": "action",
+        "description": "Choose a product"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid sowing date"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid quantity"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sowing form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new sowing is registered"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a confirmation of successful creation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Create a commercial order with multiple details",
+    "description": "Verifies that a user can create a commercial order by selecting a customer, adding multiple product details with sowings and quantities, and submitting successfully.",
+    "category": "Registro de pedidos",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the order registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Choose a customer"
+      },
+      {
+        "type": "action",
+        "description": "Add a product detail"
+      },
+      {
+        "type": "action",
+        "description": "Select a sowing for the detail"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid quantity for the detail"
+      },
+      {
+        "type": "action",
+        "description": "Add another product detail"
+      },
+      {
+        "type": "action",
+        "description": "Select a sowing for the second detail"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid quantity for the second detail"
+      },
+      {
+        "type": "action",
+        "description": "Submit the order"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the order is created"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Mostrar validaciones al enviar credenciales incompletas",
+    "description": "Verifies that submitting the login form with missing required data shows validation feedback instead of starting a session.",
+    "category": "Autenticación JWT y acceso por rol",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Leave the username field empty"
+      },
+      {
+        "type": "action",
+        "description": "Leave the password field empty"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation messages for the missing credentials are visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Create a harvest for an existing sowing",
+    "description": "Verifies that a user can register a harvest by selecting an existing sowing, entering the harvest date and quantity, and submitting the form successfully.",
+    "category": "Registro de cosechas",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the harvest registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Select an existing sowing to harvest"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid date into the harvest date field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid harvested quantity into the kilograms field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the harvest is registered"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Register a social delivery successfully",
+    "description": "Verifies that a social-program delivery can be completed with beneficiary, program, and date and is saved successfully.",
+    "category": "Entregas del programa social",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the social delivery registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Choose a beneficiary"
+      },
+      {
+        "type": "action",
+        "description": "Choose a program"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid delivery date"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a delivery registration confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new delivery appears as saved"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Find order traceability by code",
+    "description": "Verifies that a user can search traceability by entering an order code and see the returned tracking results displayed.",
+    "category": "Trazabilidad de pedidos",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the order traceability screen"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid order code"
+      },
+      {
+        "type": "action",
+        "description": "Search for the order"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the traceability results are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the order tracking information is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Registrar una siembra sin código manual",
+    "description": "Verifies that the system accepts a sowing record without a manually entered code and generates it automatically.",
+    "category": "Registro de siembras",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the sowing registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Choose a lot"
+      },
+      {
+        "type": "action",
+        "description": "Choose a product"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid sowing date"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid quantity"
+      },
+      {
+        "type": "action",
+        "description": "Leave the sowing code empty"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sowing form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the sowing is registered"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the system accepts the record with an automatically generated code"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Register a social delivery without entering a code",
+    "description": "Verifies that the system accepts a new social delivery and automatically assigns a delivery code when none is entered.",
+    "category": "Entregas del programa social",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the social delivery registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Choose a beneficiary"
+      },
+      {
+        "type": "action",
+        "description": "Choose a program"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid delivery date"
+      },
+      {
+        "type": "action",
+        "description": "Leave the delivery code empty"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a delivery registration confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the saved delivery includes an automatically generated code"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Create a master record when permitted",
+    "description": "Verifies that a user with permission can review a master type and create a new record that is saved successfully.",
+    "category": "Maestros",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the master data area"
+      },
+      {
+        "type": "action",
+        "description": "Choose a master type that permits creation"
+      },
+      {
+        "type": "action",
+        "description": "Review the existing records"
+      },
+      {
+        "type": "action",
+        "description": "Create a new record"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new master record is saved"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated master list includes the new record"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC013",
+    "title": "View grouped catalog options",
+    "description": "Verifies that the catalogs screen displays grouped lookup data needed to complete operational forms.",
+    "category": "Catálogos dinámicos",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the catalogs screen"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify grouped catalog options are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify options for multiple catalog types are available"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC014",
+    "title": "Ver la pantalla de inicio con accesos y resumen",
+    "description": "Verifies that the authenticated home screen shows the welcome area, access shortcuts, and system summary.",
+    "category": "Inicio",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /inicio"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the welcome screen is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify access shortcuts and a system summary are visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC015",
+    "title": "Consultar datos de una persona con DNI válido",
+    "description": "Verifies that a user can submit a valid DNI and see the returned person data on the lookup screen.",
+    "category": "Consulta RENIEC por DNI",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the DNI lookup screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a valid DNI number into the DNI field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the lookup"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the person's data is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the lookup result remains visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC016",
+    "title": "Review a specific catalog group",
+    "description": "Verifies that users can inspect a single catalog group and see the options available for that type.",
+    "category": "Catálogos dinámicos",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the catalogs screen"
+      },
+      {
+        "type": "action",
+        "description": "Review a specific catalog group"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected catalog group options are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify unrelated catalog groups do not replace the selected group view"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC017",
+    "title": "Show validation when required order data is missing",
+    "description": "Verifies that the order form prevents submission and shows validation feedback when required customer or detail information is missing.",
+    "category": "Registro de pedidos",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the order registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Leave the required customer information empty"
+      },
+      {
+        "type": "action",
+        "description": "Leave the required detail information empty"
+      },
+      {
+        "type": "action",
+        "description": "Submit the order"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation errors for the missing order data are visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC018",
+    "title": "Validar campos obligatorios en el registro de siembras",
+    "description": "Verifies that leaving required sowing information empty prevents submission and shows validation feedback.",
+    "category": "Registro de siembras",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the sowing registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Leave a required field empty"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sowing form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation messages for the missing information are visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC019",
+    "title": "Buscar persona con DNI tras limpiar un valor previo",
+    "description": "Verifies that a user can replace a previously entered DNI with a different valid DNI and see the updated person data.",
+    "category": "Consulta RENIEC por DNI",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the DNI lookup screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a valid DNI number into the DNI field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the lookup"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a different valid DNI number into the DNI field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the lookup"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the person data is displayed for the latest DNI entered"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC020",
+    "title": "Reject an invalid order quantity",
+    "description": "Verifies that the order form shows validation feedback when a detail contains an invalid quantity and submission is blocked.",
+    "category": "Registro de pedidos",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the order registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Choose a customer"
+      },
+      {
+        "type": "action",
+        "description": "Add a product detail"
+      },
+      {
+        "type": "action",
+        "description": "Select a sowing for the detail"
+      },
+      {
+        "type": "action",
+        "description": "Enter an invalid quantity for the detail"
+      },
+      {
+        "type": "action",
+        "description": "Submit the order"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation error for the order quantity is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC021",
+    "title": "Block master creation when the role lacks permission",
+    "description": "Verifies that a restricted master type cannot be created and access is denied for that action.",
+    "category": "Maestros",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the master data area"
+      },
+      {
+        "type": "action",
+        "description": "Choose a master type restricted by role"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to create a new record"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify access denied feedback is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the record is not created"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC022",
+    "title": "Reject an invalid harvest quantity",
+    "description": "Verifies that the harvest form shows validation feedback when the harvested quantity is invalid and the form is submitted.",
+    "category": "Registro de cosechas",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the harvest registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Select an existing sowing to harvest"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid date into the harvest date field"
+      },
+      {
+        "type": "action",
+        "description": "Fill an invalid harvested quantity into the kilograms field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation error for the harvested quantity is visible"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC023",
+    "title": "Consultar persona después de corregir un DNI incompleto",
+    "description": "Verifies that a user can fix an incomplete DNI entry and successfully retrieve person data afterward.",
+    "category": "Consulta RENIEC por DNI",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the DNI lookup screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in an incomplete DNI value into the DNI field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the lookup"
+      },
+      {
+        "type": "action",
+        "description": "Replace the DNI with a valid DNI number"
+      },
+      {
+        "type": "action",
+        "description": "Submit the lookup"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the person's data is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the validation error is no longer visible"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC024",
+    "title": "Show validation for missing or invalid traceability code",
+    "description": "Verifies that the traceability screen shows validation feedback when the order code is empty or invalid and the search is submitted.",
+    "category": "Trazabilidad de pedidos",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the order traceability screen"
+      },
+      {
+        "type": "action",
+        "description": "Leave the order code empty"
+      },
+      {
+        "type": "action",
+        "description": "Search for the order"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation error for the order code is visible"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC025",
+    "title": "Show validation when required delivery fields are missing",
+    "description": "Verifies that missing required information prevents submission and shows validation feedback on the social delivery form.",
+    "category": "Entregas del programa social",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the social delivery registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Leave the required fields empty"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation messages for missing delivery information are visible"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC026",
+    "title": "Mantener visible el resultado de una consulta de DNI",
+    "description": "Verifies that a successful DNI lookup leaves the returned person data available for review on the screen.",
+    "category": "Consulta RENIEC por DNI",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the DNI lookup screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a valid DNI number into the DNI field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the lookup"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the person's data is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the lookup result section is visible"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC027",
+    "title": "Show validation for duplicate or invalid master data",
+    "description": "Verifies that invalid or duplicate master input is rejected with validation feedback.",
+    "category": "Maestros",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the master data area"
+      },
+      {
+        "type": "action",
+        "description": "Choose a master type that permits creation"
+      },
+      {
+        "type": "action",
+        "description": "Enter duplicate or invalid data for a new record"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation messages for the invalid master data are visible"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC028",
+    "title": "Validar formato incorrecto de DNI",
+    "description": "Verifies that submitting an invalid DNI format shows validation feedback and does not display lookup results.",
+    "category": "Consulta RENIEC por DNI",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the DNI lookup screen"
+      },
+      {
+        "type": "action",
+        "description": "Fill in an invalid DNI value into the DNI field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the lookup"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a DNI validation error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify person data is not displayed"
+      }
+    ],
+    "priority": "Low"
+  }
+]

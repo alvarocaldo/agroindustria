@@ -1,0 +1,19 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:4200",
+  "loginUser": "admin",
+  "loginPassword": "admin123",
+  "executionArgs": {
+    "projectName": "frontend",
+    "projectPath": "D:\\agroindustria\\frontend",
+    "testIds": [],
+    "additionalInstruction": "Usar PRD.md (enfoque as-built) y la configuración local ya generada: frontend http://localhost:4200, API http://localhost:8000/api/v1, login admin/admin123. El frontend Angular solo expone rutas /login, /inicio, /produccion/siembras/nueva, /produccion/cosechas/registrar, /comercial/pedidos/nuevo, /trazabilidad, /social/entregas/nueva y /catalogos; NO hay pantalla de maestros ni pantalla de consulta RENIEC, por lo que no se deben inventar esas pantallas en pruebas E2E (su cobertura será backend). Probar flujos reales: login con credenciales válidas, validación de login vacío, navegación por rol, logout, alta de siembra con y sin ID, alta de cosecha, pedido con detalles y su trazabilidad, entrega social con y sin ID, catálogos agrupados y validaciones de formularios. Usar datos únicos con sufijo de fecha/hora para evitar duplicados; no asumir endpoints PUT/DELETE. Los errores de la API se muestran como toast con {detail}. Reportar cada caso con estado y duración.",
+    "envs": {
+      "API_KEY": "sk-member-gb7KS4B4JymKLNH9eqO-NvNcrDod3gT1mZ2RS2LnFYM"
+    }
+  },
+  "serverPort": 8136,
+  "projectKey": "1a2c39c5-f7c8-4ece-83b5-9372b786bd52"
+}

@@ -4,9 +4,11 @@
     "servers": {
       "testsprite": {
         "type": "local",
-        "command": ["npx", "-y", "@testsprite/testsprite-mcp@latest"],
+        "command": ["npx", "-y", "@testsprite/testsprite-mcp@0.0.48"],
         "environment": {
-          "API_KEY": "{file:~/.config/opencode/testsprite-api-key}"
+          "API_KEY": "{file:~/.config/opencode/testsprite-api-key}",
+          "EXECUTION_TYPE": "tool",
+          "TS_INLINE_RERUN": "3"
         }
       }
     }
